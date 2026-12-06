@@ -462,6 +462,14 @@
       ctx.fillText(`COSMIC JOLT IN ${state.joltTimer.toFixed(1)}s`, CX, H - 18);
     }
 
+    const activeG = state.gyros[state.selectedIdx];
+    if (activeG) {
+      ctx.fillStyle = '#00f0ff';
+      ctx.font = 'bold 12px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`SELECTED: G${activeG.id} (TILT ${activeG.tilt.toFixed(1)}°)`, CX, H - 36);
+    }
+
     // Hold-to-win progress bar
     if (state.holdTimer > 0) {
       const pct = Math.min(1, state.holdTimer / 2.0);
