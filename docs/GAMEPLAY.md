@@ -17,3 +17,7 @@ Level all gyroscope platforms within ±5° simultaneously without letting the No
 | `Mouse Click / E / 1-4` | Select gyroscope |
 | `Left / Right Arrows` | Adjust selected gyroscope arm |
 | `Space` | Apply stabilization pulse |
+
+## Visual Indicators & Feedback
+
+Green horizontal reference ticks on each gyroscope ring mark the `±5°` equilibrium zone, and `Q` / `E` cycle backward and forward between gyroscopes.
