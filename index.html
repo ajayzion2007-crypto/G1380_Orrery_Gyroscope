@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1380 – Orrery Gyroscope | Celestial Strategy</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-orrery">
+  <div id="welcomePage" class="welcome-page">
+    <div class="orrery-bg-stars" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G1380</span>
+        <span class="welcome-pill">Genre: Strategy</span>
+        <span class="welcome-pill">Difficulty: Medium</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">BALANCE THE UNIVERSE.</p>
+          <h1 class="welcome-title">ORRERY GYROSCOPE</h1>
+          <p class="welcome-desc">
+            Command ancient brass celestial orrery networks. Counteract cosmic jolts on tilting gyroscope platforms, time every adjustment around retrograde planetary arms, and keep mechanical noise low so you don't wake the sentries patrolling the central walkway.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Brass Celestial Orrery Preview">
+          <svg viewBox="0 0 360 240">
+            <circle cx="180" cy="120" r="90" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+            <circle cx="180" cy="120" r="56" fill="none" stroke="#d97706" stroke-dasharray="8 6" stroke-width="1.5"/>
+            <g class="orrery-arm-spin">
+              <line x1="180" y1="120" x2="258" y2="75" stroke="#f43f5e" stroke-width="3"/>
+              <circle cx="258" cy="75" r="8" fill="#f43f5e"/>
+            </g>
+            <circle cx="180" cy="120" r="16" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+            <g transform="translate(105, 120)">
+              <circle cx="0" cy="0" r="24" fill="rgba(30,27,56,0.9)" stroke="#10b981" stroke-width="2.5"/>
+              <rect x="-18" y="-3" width="36" height="6" rx="2" fill="#34d399"/>
+            </g>
+            <g transform="translate(255, 155)">
+              <circle cx="0" cy="0" r="24" fill="rgba(30,27,56,0.9)" stroke="#fbbf24" stroke-width="2.5"/>
+              <rect x="-18" y="-3" width="36" height="6" rx="2" fill="#fbbf24" transform="rotate(-14)"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Select any brass gyroscope by clicking it or pressing <strong>E</strong> / <strong>1–4</strong>.<br/>
+            2. Level all tilting platforms within ±5° simultaneously and hold equilibrium.<br/>
+            3. Avoid adjusting when red retrograde arms sweep past or when sentries are close, or the Noise Meter will hit 100%!
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <ul class="controls-list">
+            <li><span>Select Gyroscope</span><span class="key-cap">Click / E / 1-4</span></li>
+            <li><span>Adjust Selected Arm</span><span class="key-cap">Left / Right Arrows</span></li>
+            <li><span>Apply Stabilization Pulse</span><span class="key-cap">SPACE</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G1380 – Orrery Gyroscope • Team T113 • <a href="https://github.com/ajayzion2007-crypto/G1380_Orrery_Gyroscope" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>OBSERVATORY MANUAL</h2>
+        <p>Balance every tilting platform into the green zone (within ±5°) and hold steady.</p>
+        <ul class="controls-list">
+          <li><span>Retrograde Arms</span><span>Red planetary arms sweep in reverse — adjusting while they cross spikes noise!</span></li>
+          <li><span>Sentries</span><span>Guards patrol the central walkway. If Noise hits 100%, they wake and catch you.</span></li>
+          <li><span>External Jolts</span><span>Periodic cosmic tremors tilt platforms off-balance.</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameShell" class="game-shell hidden">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G1380</span>
+        <div class="game-title-group">
+          <h1>ORRERY GYROSCOPE</h1>
+          <span>Strategy • Brass Celestial Observatory</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Level</span>
+        <span class="hud-value" id="hudLevel">1 / 4</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Stability</span>
+        <span class="hud-value" id="hudStability">0 / 2</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Noise Meter</span>
+        <div class="noise-bar"><div id="noiseFill" class="noise-fill"></div></div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Sentry Alert</span>
+        <span class="hud-value" id="hudSentry">CALM</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">01:40</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>ORRERY GYROSCOPE</h2>
+          <p>Stabilize interconnected brass gyroscope platforms against celestial jolts.</p>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Enter Observatory</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>OBSERVATORY MANUAL</h2>
+          <p>Balance every tilting platform into the green zone (within ±5°) and hold steady.</p>
+          <ul class="controls-list">
+            <li><span>Retrograde Arms</span><span>Red planetary arms sweep in reverse — adjusting while they cross a gyro spikes noise!</span></li>
+            <li><span>Sentries</span><span>Guards patrol the central walkway. If Noise hits 100%, they wake and catch you.</span></li>
+            <li><span>External Jolts</span><span>Periodic cosmic tremors tilt platforms off-balance.</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Resume</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>ORRERY PAUSED</h2>
+          <p>Celestial gears halted.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">ORRERY STABILIZED</h2>
+          <p id="endMessage">All celestial platforms aligned silently.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Level</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
