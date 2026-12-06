@@ -455,6 +455,13 @@
       ctx.restore();
     });
 
+    if (state.joltTimer > 0 && state.joltTimer <= 2.2) {
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 12px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`COSMIC JOLT IN ${state.joltTimer.toFixed(1)}s`, CX, H - 18);
+    }
+
     // Hold-to-win progress bar
     if (state.holdTimer > 0) {
       const pct = Math.min(1, state.holdTimer / 2.0);
