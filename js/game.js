@@ -410,6 +410,16 @@
       ctx.lineWidth = 3;
       ctx.stroke();
 
+      // Level equilibrium reference ticks
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-34, 0);
+      ctx.lineTo(-28, 0);
+      ctx.moveTo(28, 0);
+      ctx.lineTo(34, 0);
+      ctx.stroke();
+
       // Tilting platform bar
       ctx.save();
       ctx.rotate((g.tilt * Math.PI) / 180);
