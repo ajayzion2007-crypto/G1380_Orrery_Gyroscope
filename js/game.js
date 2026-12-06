@@ -491,6 +491,9 @@
     } else if (e.code === 'KeyE' && state.mode === 'playing') {
       state.selectedIdx = (state.selectedIdx + 1) % state.gyros.length;
       audio.click();
+    } else if (e.code === 'KeyQ' && state.mode === 'playing') {
+      state.selectedIdx = (state.selectedIdx - 1 + state.gyros.length) % state.gyros.length;
+      audio.click();
     } else if (state.mode === 'playing' && e.code.startsWith('Digit')) {
       const n = parseInt(e.code.replace('Digit', ''), 10) - 1;
       if (n >= 0 && n < state.gyros.length) {
